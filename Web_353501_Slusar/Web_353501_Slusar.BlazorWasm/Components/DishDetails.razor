@@ -1,0 +1,52 @@
+@using Web_353501_Slusar.Domain.Entities
+
+<div class="card">
+    <div class="card-header">
+        <h5>Подробная информация</h5>
+    </div>
+    <div class="card-body">
+        @if (Dish != null)
+        {
+            @if (!string.IsNullOrEmpty(Dish.Image))
+            {
+                <img src="@GetImageUrl(Dish.Image)" alt="@Dish.Name" class="img-fluid mb-3 rounded" />
+            }
+            <h4>@Dish.Name</h4>
+            <p class="text-muted">@Dish.Description</p>
+            <hr />
+            <div class="row">
+                <div class="col-6">
+                    <strong>Калории:</strong>
+                </div>
+                <div class="col-6">
+                    @Dish.Calories ккал
+                </div>
+            </div>
+            @if (Dish.Category != null)
+            {
+                <div class="row mt-2">
+                    <div class="col-6">
+                        <strong>Категория:</strong>
+                    </div>
+                    <div class="col-6">
+                        @Dish.Category.Name
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">Выберите блюдо для просмотра деталей</p>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Dish? Dish { get; set; }
+
+    private string GetImageUrl(string imagePath)
+    {
+        return $"http://localhost:5005/{imagePath}";
+    }
+}

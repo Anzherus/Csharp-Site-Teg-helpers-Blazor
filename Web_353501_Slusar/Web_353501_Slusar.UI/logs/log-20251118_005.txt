@@ -1,0 +1,65 @@
+2025-11-18 01:03:00.615 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:03:00.644 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:03:00.647 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:03:00.650 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:04:59.492 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 01:05:03.561 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 01:05:51.412 +03:00 [INF] ---> request /Account/Logout returns 302
+2025-11-18 01:05:53.372 +03:00 [INF] ---> request /Account/Login returns 302
+2025-11-18 01:05:53.594 +03:00 [INF] ---> request /signin-oidc returns 302
+2025-11-18 01:05:57.071 +03:00 [INF] ---> request /Account/Logout returns 302
+2025-11-18 01:06:06.730 +03:00 [INF] ---> request /Account/Register returns 400
+2025-11-18 01:06:12.970 +03:00 [INF] ---> request /Account/Login returns 302
+2025-11-18 01:06:13.123 +03:00 [INF] ---> request /signin-oidc returns 302
+2025-11-18 12:37:51.217 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 12:37:51.271 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 12:37:51.274 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 12:37:51.276 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 12:47:21.466 +03:00 [INF] ---> request /Cart/add/2?returnurl=%2FProduct%2FIndex returns 302
+2025-11-18 12:47:38.895 +03:00 [INF] ---> request /Cart/add/2?returnurl=%2FProduct%2FIndex returns 302
+2025-11-18 12:47:50.688 +03:00 [INF] ---> request /Cart/decrement/2?returnUrl=%2FCart returns 302
+2025-11-18 12:48:10.747 +03:00 [INF] ---> request /Cart/add/8?returnurl=%2FProduct%2FIndex%3FpageNo%3D3 returns 302
+2025-11-18 12:48:13.729 +03:00 [INF] ---> request /Cart/add/7?returnurl=%2FProduct%2FIndex%3FpageNo%3D3 returns 302
+2025-11-18 12:51:29.425 +03:00 [INF] ---> request /Cart/add/4?returnurl=%2FProduct%2FIndex%3FpageNo%3D2 returns 302
+2025-11-18 12:51:31.847 +03:00 [INF] ---> request /Cart/add/5?returnurl=%2FProduct%2FIndex%3FpageNo%3D2 returns 302
+2025-11-18 12:47:45.211 +03:00 [INF] ---> request /Cart/increment/2?returnUrl=%2FCart returns 302
+2025-11-18 12:57:23.804 +03:00 [INF] ---> request /Cart/add/4?returnurl=%2FProduct%2FIndex%3FpageNo%3D2 returns 302
+2025-11-18 12:57:58.376 +03:00 [ERR] An unhandled exception has occurred while executing the request.
+System.Net.Http.HttpRequestException: Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение. (localhost:5005)
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at Web_353501_Slusar.UI.Services.CategoryService.ApiCategoryService.GetCategoryListAsync() in E:\Labs_True\СППР\1-12\Web_353501_Slusar\Web_353501_Slusar.UI\Services\CategoryService\ApiCategoryService.cs:line 25
+   at Web_353501_Slusar.UI.Controllers.ProductController.Index(String category, Int32 pageNo) in E:\Labs_True\СППР\1-12\Web_353501_Slusar\Web_353501_Slusar.UI\Controllers\ProductController.cs:line 27
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Web_353501_Slusar.UI.Middleware.ErrorLoggingMiddleware.InvokeAsync(HttpContext context) in E:\Labs_True\СППР\1-12\Web_353501_Slusar\Web_353501_Slusar.UI\Middleware\ErrorLoggingMiddleware.cs:line 20
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)

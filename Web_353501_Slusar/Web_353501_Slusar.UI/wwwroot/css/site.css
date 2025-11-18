@@ -1,0 +1,218 @@
+header, footer {
+  background-color: rgba(var(--bs-dark-rgb));
+}
+
+.nav-color {
+  color: rgba(255, 255, 255, 0.5)
+}
+
+/* Простые стили для администрирования */
+.admin-container {
+    background: #f5f5f5;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.admin-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: white;
+    margin-bottom: 20px;
+}
+
+.admin-header {
+    background: #343a40;
+    color: white;
+    border-radius: 4px 4px 0 0;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.admin-btn {
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-weight: normal;
+    border: 1px solid transparent;
+}
+
+.admin-btn-primary {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.admin-btn-primary:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+    color: white;
+}
+
+.admin-btn-success {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.admin-btn-success:hover {
+    background: #218838;
+    border-color: #218838;
+    color: white;
+}
+
+.admin-btn-danger {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.admin-btn-danger:hover {
+    background: #c82333;
+    border-color: #c82333;
+    color: white;
+}
+
+.admin-btn-info {
+    background: #17a2b8;
+    color: white;
+    border-color: #17a2b8;
+}
+
+.admin-btn-info:hover {
+    background: #138496;
+    border-color: #138496;
+    color: white;
+}
+
+.admin-table {
+    border: 1px solid #ddd;
+}
+
+.admin-table thead {
+    background: #343a40;
+    color: white;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.admin-badge {
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: normal;
+    font-size: 0.875rem;
+}
+
+.admin-search-box {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+}
+
+.admin-search-box:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.admin-filter-card {
+    background: white;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.admin-stats-card {
+    background: #007bff;
+    color: white;
+    border-radius: 4px;
+    border: none;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.admin-image-preview {
+    border-radius: 4px;
+    border: 2px dashed #ced4da;
+    cursor: pointer;
+    padding: 20px;
+    text-align: center;
+}
+
+.admin-image-preview:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+.admin-form-control {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+}
+
+.admin-form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.admin-sidebar {
+    background: white;
+    border-radius: 4px;
+    padding: 15px;
+    border: 1px solid #ddd;
+}
+
+.admin-navigation {
+    background: #343a40;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.admin-navigation a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 2px;
+}
+
+.admin-navigation a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-fade-in {
+    /* Убираем анимацию для простоты */
+}
+
+.admin-glow {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.admin-pulse {
+    /* Убираем пульсацию */
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .admin-container {
+        padding: 10px 0;
+    }
+    
+    .admin-card {
+        margin: 10px;
+    }
+    
+    .admin-btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+    
+    .admin-table {
+        font-size: 14px;
+    }
+}

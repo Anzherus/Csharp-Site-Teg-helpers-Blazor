@@ -1,0 +1,11 @@
+<script>start("e:\\Labs_True\\СППР\\1-12\\Web_353501_Slusar\\");</script>
+<script>onHasParentDirectory();</script>
+<script>addRow(".vs",".vs",1,0,"0 B",1759266443,"10/1/25, 12:07:23 AM");</script>
+<script>addRow(".vscode",".vscode",1,0,"0 B",1762297711,"11/5/25, 2:08:31 AM");</script>
+<script>addRow("Keycloak","Keycloak",1,0,"0 B",1762813432,"11/11/25, 1:23:52 AM");</script>
+<script>addRow("Web_353501_Slusar.API","Web_353501_Slusar.API",1,0,"0 B",1762813023,"11/11/25, 1:17:03 AM");</script>
+<script>addRow("Web_353501_Slusar.UI","Web_353501_Slusar.UI",1,0,"0 B",1762812425,"11/11/25, 1:07:05 AM");</script>
+<script>addRow("ADMIN_FUNCTIONALITY.md","ADMIN_FUNCTIONALITY.md",0,8770,"8.6 kB",1762299262,"11/5/25, 2:34:22 AM");</script>
+<script>addRow("USAGE_GUIDE.md","USAGE_GUIDE.md",0,7690,"7.5 kB",1762299298,"11/5/25, 2:34:58 AM");</script>
+<script>addRow("Web_353501_Slusar.sln","Web_353501_Slusar.sln",0,3055,"3.0 kB",1759707290,"10/6/25, 2:34:50 AM");</script>
+<script>addRow("ИНСТРУКЦИЯ_ПО_АУТЕНТИФИКАЦИИ.md","%D0%98%D0%9D%D0%A1%D0%A2%D0%A0%D0%A3%D0%9A%D0%A6%D0%98%D0%AF_%D0%9F%D0%9E_%D0%90%D0%A3%D0%A2%D0%95%D0%9D%D0%A2%D0%98%D0%A4%D0%98%D0%9A%D0%90%D0%A6%D0%98%D0%98.md",0,13700,"13.4 kB",1762812894,"11/11/25, 1:14:54 AM");</script>

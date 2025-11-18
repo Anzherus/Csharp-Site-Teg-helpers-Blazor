@@ -1,0 +1,18 @@
+2025-11-18 00:56:52.161 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:56:52.190 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:56:52.193 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:56:52.195 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:57:17.015 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 01:03:00.615 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:03:00.644 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:03:00.647 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:03:00.650 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 01:04:59.492 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 01:05:03.561 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 01:05:51.412 +03:00 [INF] ---> request /Account/Logout returns 302
+2025-11-18 01:05:53.372 +03:00 [INF] ---> request /Account/Login returns 302
+2025-11-18 01:05:53.594 +03:00 [INF] ---> request /signin-oidc returns 302
+2025-11-18 01:05:57.071 +03:00 [INF] ---> request /Account/Logout returns 302
+2025-11-18 01:06:06.730 +03:00 [INF] ---> request /Account/Register returns 400
+2025-11-18 01:06:12.970 +03:00 [INF] ---> request /Account/Login returns 302
+2025-11-18 01:06:13.123 +03:00 [INF] ---> request /signin-oidc returns 302

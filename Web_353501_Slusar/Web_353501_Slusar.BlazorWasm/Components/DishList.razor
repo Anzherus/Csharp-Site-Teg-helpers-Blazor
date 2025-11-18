@@ -1,0 +1,62 @@
+@inject IDataService DataService
+@implements IDisposable
+
+<div class="dish-list">
+    @if (DataService.Dishes.Any())
+    {
+        <div class="list-group">
+            @foreach (var dish in DataService.Dishes)
+            {
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        @if (!string.IsNullOrEmpty(dish.Image))
+                        {
+                            <img src="@GetImageUrl(dish.Image)" alt="@dish.Name" class="dish-thumbnail me-3" />
+                        }
+                        <div>
+                            <h5 class="mb-1">@dish.Name</h5>
+                            <p class="mb-1 text-muted">@dish.Description</p>
+                            <small>Калории: @dish.Calories ккал</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary" @onclick="() => OnDishSelected.InvokeAsync(dish.Id)">
+                        <span class="oi oi-eye"></span> Подробнее
+                    </button>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">Блюда не найдены</div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public EventCallback<int> OnDishSelected { get; set; }
+
+    protected override void OnInitialized()
+    {
+        DataService.DataLoaded += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        DataService.DataLoaded -= StateHasChanged;
+    }
+
+    private string GetImageUrl(string imagePath)
+    {
+        return $"http://localhost:5005/{imagePath}";
+    }
+}
+
+<style>
+    .dish-thumbnail {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+</style>

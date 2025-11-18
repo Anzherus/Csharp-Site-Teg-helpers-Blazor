@@ -1,0 +1,23 @@
+2025-11-18 00:16:39.528 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:16:39.559 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:16:39.561 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:16:39.563 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:17:31.058 +03:00 [INF] ---> request /Cart/add/1?returnurl=%2FProduct%2FIndex returns 302
+2025-11-18 00:40:45.674 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:40:45.704 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:40:45.706 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:40:45.708 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:48:02.034 +03:00 [INF] ---> request /Account/Logout returns 302
+2025-11-18 00:48:04.000 +03:00 [INF] ---> request /Account/Login returns 302
+2025-11-18 00:48:08.097 +03:00 [INF] ---> request /signin-oidc returns 302
+2025-11-18 00:51:48.795 +03:00 [INF] ---> request /Account/Logout returns 302
+2025-11-18 00:51:51.879 +03:00 [INF] ---> request /Account/Login returns 302
+2025-11-18 00:51:52.041 +03:00 [INF] ---> request /signin-oidc returns 302
+2025-11-18 00:52:11.810 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 00:52:14.833 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 00:52:17.739 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 00:52:19.322 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 00:52:22.964 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 00:52:28.224 +03:00 [INF] ---> request /Cart/add/1?returnurl=%2FProduct%2FIndex returns 302
+2025-11-18 00:54:50.742 +03:00 [INF] ---> request /Admin/Account/Logout returns 404
+2025-11-18 00:54:52.521 +03:00 [INF] ---> request /Admin/Account/Logout returns 404

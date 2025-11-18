@@ -1,0 +1,33 @@
+@model ListModel<Dish>
+@{
+    var categories = ViewData["categories"] as List<Category> ?? new();
+}
+
+<div class="py-4">
+    <h1 class="mb-4">Блюда дня</h1>
+
+    <div class="row mb-3">
+        <div class="col-2">
+            <ul class="nav ">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">@ViewData["currentCategory"]</a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" asp-controller="Product" asp-action="Index" asp-route-category="@null">Все</a>
+                        </li>
+                        @foreach (var item in categories)
+                        {
+                            <li>
+                                <a class="dropdown-item" asp-controller="Product" asp-action="Index" asp-route-category="@item.NormalizedName">@item.Name</a>
+                            </li>
+                        }
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("_ListPartial", Model)
+</div>
+
+

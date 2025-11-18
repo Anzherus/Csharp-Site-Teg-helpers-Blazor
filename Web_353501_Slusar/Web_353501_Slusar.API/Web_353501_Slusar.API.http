@@ -1,0 +1,6 @@
+@Web_353501_Slusar.API_HostAddress = http://localhost:5145
+
+GET {{Web_353501_Slusar.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

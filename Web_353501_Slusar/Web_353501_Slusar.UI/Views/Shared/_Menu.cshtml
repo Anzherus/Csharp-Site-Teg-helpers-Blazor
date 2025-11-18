@@ -1,0 +1,12 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string active(string name) => controller == name ? "active" : string.Empty;
+}
+<nav class="navbar bg-dark navbar-expand-md border-bottom border-body" data-bs-theme="dark">
+    <a class="navbar-brand" asp-controller="Product" asp-action="Index"><span class="badge text-bg-secondary">Каталог</span></a>
+    <div class="navbar-nav">
+        <a class="nav-item nav-link @active("Product")" asp-controller="Product" asp-action="Index">Каталог</a>
+        <a class="nav-item nav-link" asp-area="Admin" asp-page="/Index">Администрирование</a>
+    </div>
+</nav>

@@ -1,0 +1,4 @@
+@model Web_353501_Slusar.Domain.Entities.Cart
+<a class="navbar-text ms-auto nav-color" asp-controller="Cart" asp-action="Index">
+    @Model.TotalCalories.ToString("N0") ккал <i class="bi bi-cart"></i> (@Model.Count)
+</a>

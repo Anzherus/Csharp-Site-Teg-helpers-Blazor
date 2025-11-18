@@ -1,0 +1,153 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Web_353501_Slusar.UI
+build_property.RootNamespace = Web_353501_Slusar.UI
+build_property.ProjectDir = E:\Labs_True\СППР\1-12\Web_353501_Slusar\Web_353501_Slusar.UI\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = E:\Labs_True\СППР\1-12\Web_353501_Slusar\Web_353501_Slusar.UI
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Dishes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cRGlzaGVzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Dishes/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cRGlzaGVzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Dishes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cRGlzaGVzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Dishes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cRGlzaGVzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Dishes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cRGlzaGVzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Dishes/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cRGlzaGVzXF9WaWV3SW1wb3J0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Dishes/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cRGlzaGVzXF9WaWV3U3RhcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/Dishes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaGVzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/Dishes/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaGVzXERhc2hib2FyZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/Dishes/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaGVzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/Dishes/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaGVzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/Dishes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaGVzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/Dishes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaGVzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Areas/Admin/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Pages/TestCreate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGVzdENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Cart/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Labs/Lab2.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFic1xMYWIyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Product/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Product/_ListPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdFxfTGlzdFBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Shared/Components/Cart/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcQ2FydFxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Shared/_Layout - Копировать.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQgLSDQmtC+0L/QuNGA0L7QstCw0YLRjC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Shared/_Menu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9NZW51LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Shared/_UserInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Vc2VySW5mby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/Labs_True/СППР/1-12/Web_353501_Slusar/Web_353501_Slusar.UI/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

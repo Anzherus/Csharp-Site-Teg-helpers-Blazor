@@ -1,0 +1,302 @@
+@model Web_353501_Slusar.Domain.Entities.Dish
+
+@{
+    ViewData["Title"] = "Создание нового блюда";
+    var categories = ViewBag.Categories as List<Web_353501_Slusar.Domain.Entities.Category> ?? new List<Web_353501_Slusar.Domain.Entities.Category>();
+}
+
+<div class="admin-container">
+<div class="container">
+    <!-- Заголовок -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-3">
+                <a asp-area="Admin" asp-controller="Dishes" asp-action="Index" class="btn btn-secondary me-3">
+                    <i class="fas fa-arrow-left"></i> Назад
+                </a>
+                <div>
+                    <h3 class="mb-1">
+                        <i class="fas fa-plus-circle"></i> 
+                        Создание нового блюда
+                    </h3>
+                    <p class="mb-0 text-muted small">Заполните информацию о новом блюде</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="dishForm">
+        <div class="row">
+            <!-- Основная форма -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle"></i> Основная информация
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label asp-for="Name" class="form-label required">
+                                        <i class="fas fa-utensils"></i> Название блюда
+                                    </label>
+                                    <input asp-for="Name" class="form-control form-control-lg" 
+                                           placeholder="Введите название блюда" 
+                                           maxlength="100" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="Calories" class="form-label required">
+                                        <i class="fas fa-fire"></i> Калории
+                                    </label>
+                                    <div class="input-group">
+                                        <input asp-for="Calories" type="number" class="form-control" 
+                                               placeholder="0" min="0" max="9999" />
+                                        <span class="input-group-text">ккал</span>
+                                    </div>
+                                    <span asp-validation-for="Calories" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CategoryId" class="form-label required">
+                                <i class="fas fa-tags"></i> Категория
+                            </label>
+                            <select asp-for="CategoryId" class="form-select">
+                                <option value="">-- Выберите категорию --</option>
+                                @foreach (var category in categories)
+                                {
+                                    <option value="@category.Id">@category.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-align-left"></i> Описание
+                                <small class="text-muted">(необязательно)</small>
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4" 
+                                      placeholder="Введите описание блюда, его состав, особенности приготовления..."
+                                      maxlength="1000"></textarea>
+                            <div class="form-text">
+                                <span id="descriptionCounter">0</span>/1000 символов
+                            </div>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Боковая панель -->
+            <div class="col-lg-4">
+                <!-- Изображение -->
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-image"></i> Изображение блюда
+                        </h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <div id="imagePreview" class="border rounded-3 p-4 bg-light" style="min-height: 200px;">
+                                <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                                <p class="text-muted mb-0">Выберите изображение</p>
+                                <small class="text-muted">JPG, PNG, GIF до 5MB</small>
+                            </div>
+                        </div>
+                        <input type="file" name="image" id="imageInput" class="form-control" 
+                               accept="image/*" />
+                        <div class="form-text">
+                            Рекомендуемый размер: 800x600 пикселей
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Подсказки -->
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-lightbulb"></i> Подсказки
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i>
+                                <small>Название должно быть уникальным</small>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i>
+                                <small>Укажите точное количество калорий</small>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success"></i>
+                                <small>Выберите подходящую категорию</small>
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-info text-info"></i>
+                                <small>Описание поможет клиентам</small>
+                            </li>
+                            <li>
+                                <i class="fas fa-info text-info"></i>
+                                <small>Качественное фото увеличит продажи</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <button type="submit" class="btn btn-success me-2">
+                            <i class="fas fa-save"></i> Создать блюдо
+                        </button>
+                        <button type="button" class="btn btn-secondary me-2" onclick="resetForm()">
+                            <i class="fas fa-undo"></i> Сбросить
+                        </button>
+                        <a asp-area="Admin" asp-controller="Dishes" asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-list"></i> К списку блюд
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Предварительный просмотр изображения
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('imagePreview');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" 
+                             class="img-fluid rounded-3" 
+                             style="max-height: 200px; object-fit: cover;" 
+                             alt="Предварительный просмотр" />
+                        <div class="mt-2">
+                            <small class="text-muted">${file.name}</small><br>
+                            <small class="text-muted">${(file.size / 1024 / 1024).toFixed(2)} MB</small>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.innerHTML = `
+                    <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                    <p class="text-muted mb-0">Выберите изображение</p>
+                    <small class="text-muted">JPG, PNG, GIF до 5MB</small>
+                `;
+            }
+        });
+
+        // Счетчик символов для описания
+        const descriptionTextarea = document.querySelector('textarea[name="Description"]');
+        const counter = document.getElementById('descriptionCounter');
+        
+        descriptionTextarea.addEventListener('input', function() {
+            counter.textContent = this.value.length;
+            if (this.value.length > 900) {
+                counter.classList.add('text-warning');
+            } else {
+                counter.classList.remove('text-warning');
+            }
+        });
+
+        // Функция сброса формы
+        function resetForm() {
+            if (confirm('Вы уверены, что хотите сбросить все введенные данные?')) {
+                document.getElementById('dishForm').reset();
+                document.getElementById('imagePreview').innerHTML = `
+                    <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                    <p class="text-muted mb-0">Выберите изображение</p>
+                    <small class="text-muted">JPG, PNG, GIF до 5MB</small>
+                `;
+                counter.textContent = '0';
+                counter.classList.remove('text-warning');
+            }
+        }
+
+        // Валидация формы
+        document.getElementById('dishForm').addEventListener('submit', function(e) {
+            const name = document.querySelector('input[name="Name"]').value.trim();
+            const calories = document.querySelector('input[name="Calories"]').value;
+            const categoryId = document.querySelector('select[name="CategoryId"]').value;
+            
+            if (!name) {
+                alert('Пожалуйста, введите название блюда');
+                e.preventDefault();
+                return;
+            }
+            
+            if (!calories || calories <= 0) {
+                alert('Пожалуйста, укажите количество калорий');
+                e.preventDefault();
+                return;
+            }
+            
+            if (!categoryId) {
+                alert('Пожалуйста, выберите категорию');
+                e.preventDefault();
+                return;
+            }
+        });
+
+        // Стили для обязательных полей
+        document.addEventListener('DOMContentLoaded', function() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .form-label.required::after {
+                    content: ' *';
+                    color: #dc3545;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+}
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 12px;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+    
+    .btn {
+        border-radius: 8px;
+    }
+    
+    #imagePreview {
+        transition: all 0.3s ease;
+    }
+    
+    #imagePreview:hover {
+        background-color: #f8f9fa !important;
+    }
+</style>

@@ -1,0 +1,15 @@
+2025-11-18 00:08:17.449 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:08:17.481 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:08:17.483 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:08:17.487 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:09:25.899 +03:00 [INF] ---> request /lib/bootstrap-icons/font/bootstrap-icons.min.css returns 404
+2025-11-18 00:09:32.052 +03:00 [INF] ---> request /lib/bootstrap-icons/font/bootstrap-icons.min.css returns 404
+2025-11-18 00:09:34.648 +03:00 [INF] ---> request /lib/bootstrap-icons/font/bootstrap-icons.min.css returns 404
+2025-11-18 00:09:37.698 +03:00 [INF] ---> request /lib/bootstrap-icons/font/bootstrap-icons.min.css returns 404
+2025-11-18 00:09:38.985 +03:00 [INF] ---> request /Cart/add/2?returnurl=%2FProduct%2FIndex returns 302
+2025-11-18 00:09:39.007 +03:00 [INF] ---> request /lib/bootstrap-icons/font/bootstrap-icons.min.css returns 404
+2025-11-18 00:16:39.528 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Create.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:16:39.559 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Delete.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:16:39.561 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Details.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:16:39.563 +03:00 [WRN] The page at '/Areas/Admin/Dishes/Edit.cshtml' is located under the area root directory '/Areas/' but does not follow the path format '/Areas/AreaName/Pages/Directory/FileName.cshtml
+2025-11-18 00:17:31.058 +03:00 [INF] ---> request /Cart/add/1?returnurl=%2FProduct%2FIndex returns 302

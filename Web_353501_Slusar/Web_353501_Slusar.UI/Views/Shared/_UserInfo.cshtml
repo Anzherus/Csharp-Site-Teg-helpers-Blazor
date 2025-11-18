@@ -1,0 +1,40 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    var name = User.Claims.FirstOrDefault(c => c.Type.Equals("preferred_username", StringComparison.OrdinalIgnoreCase))?.Value;
+    var avatar = User.Claims.FirstOrDefault(c => c.Type.Equals("avatar", StringComparison.OrdinalIgnoreCase))?.Value;
+    if (string.IsNullOrEmpty(avatar))
+    {
+        avatar = "/images/default-profile-picture.png";
+    }
+}
+
+@if (isAuthenticated)
+{
+    @await Component.InvokeAsync("Cart")
+    <div class="dropdown ms-4 nav-color">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+            @name
+            <img src="@avatar" width="30" alt="User" class="rounded nav-color" />
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+            <li>
+                <span class="dropdown-item-text">
+                    <img src="@avatar" width="50" alt="User" class="rounded" />
+                    @name
+                </span>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <a asp-controller="Account" asp-action="Logout" class="dropdown-item" style="cursor: pointer;">Logout</a>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <div class="ms-4">
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary me-2">Войти</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Зарегистрироваться</a>
+    </div>
+}

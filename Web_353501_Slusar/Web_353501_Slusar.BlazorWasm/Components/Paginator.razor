@@ -1,0 +1,51 @@
+@inject IDataService DataService
+@implements IDisposable
+
+@if (DataService.TotalPages > 1)
+{
+    <nav aria-label="Page navigation" class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(DataService.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link" href="#" @onclick="() => ChangePage(DataService.CurrentPage - 1)" @onclick:preventDefault>
+                    Предыдущая
+                </a>
+            </li>
+
+            @for (int i = 1; i <= DataService.TotalPages; i++)
+            {
+                var pageNumber = i;
+                <li class="page-item @(DataService.CurrentPage == pageNumber ? "active" : "")">
+                    <a class="page-link" href="#" @onclick="() => ChangePage(pageNumber)" @onclick:preventDefault>
+                        @pageNumber
+                    </a>
+                </li>
+            }
+
+            <li class="page-item @(DataService.CurrentPage == DataService.TotalPages ? "disabled" : "")">
+                <a class="page-link" href="#" @onclick="() => ChangePage(DataService.CurrentPage + 1)" @onclick:preventDefault>
+                    Следующая
+                </a>
+            </li>
+        </ul>
+    </nav>
+}
+
+@code {
+    protected override void OnInitialized()
+    {
+        DataService.DataLoaded += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        DataService.DataLoaded -= StateHasChanged;
+    }
+
+    private async Task ChangePage(int pageNumber)
+    {
+        if (pageNumber >= 1 && pageNumber <= DataService.TotalPages)
+        {
+            await DataService.GetProductListAsync(pageNumber);
+        }
+    }
+}

@@ -1,0 +1,121 @@
+@page "/Admin/Dishes/Delete/{id}"
+@model Web_353501_Slusar.UI.Areas.Admin.Pages.Dishes.DeleteModel
+
+@{
+    ViewData["Title"] = "Удаление блюда";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> Подтверждение удаления
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h5 class="alert-heading">
+                            <i class="fas fa-warning"></i> Внимание!
+                        </h5>
+                        <p class="mb-0">
+                            Вы собираетесь удалить блюдо <strong>"@Model.Dish.Name"</strong>. 
+                            Это действие нельзя отменить!
+                        </p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-muted mb-3">Информация о блюде:</h5>
+                            <dl class="row">
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-utensils"></i> Название:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <strong>@Html.DisplayFor(model => model.Dish.Name)</strong>
+                                </dd>
+                                
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-fire"></i> Калории:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    @Html.DisplayFor(model => model.Dish.Calories) ккал
+                                </dd>
+                                
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-tags"></i> Категория:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-primary">@Html.DisplayFor(model => model.Dish.Category!.Name)</span>
+                                </dd>
+                                
+                                <dt class="col-sm-4">
+                                    <i class="fas fa-align-left"></i> Описание:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    @if (!string.IsNullOrEmpty(Model.Dish.Description))
+                                    {
+                                        @Html.DisplayFor(model => model.Dish.Description)
+                                    }
+                                    else
+                                    {
+                                        <em class="text-muted">Описание не указано</em>
+                                    }
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-muted mb-3">Изображение:</h5>
+                            @if (!string.IsNullOrEmpty(Model.Dish.Image))
+                            {
+                                <div class="text-center">
+                                    <img src="http://localhost:5005/@Model.Dish.Image" 
+                                         alt="@Model.Dish.Name" 
+                                         class="img-fluid rounded shadow" 
+                                         style="max-width: 250px; max-height: 200px;" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-image fa-3x"></i>
+                                    <p>Изображение не загружено</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <form method="post" class="d-flex justify-content-between">
+                        <input type="hidden" asp-for="Dish.Id" />
+                        <div>
+                            <button type="submit" class="btn btn-danger me-2" onclick="return confirm('Вы уверены, что хотите удалить это блюдо?')">
+                                <i class="fas fa-trash"></i> Да, удалить блюдо
+                            </button>
+                            <a asp-page="./Index" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Отмена
+                            </a>
+                        </div>
+                        <div>
+                            <a asp-page="./Details" asp-route-id="@Model.Dish.Id" class="btn btn-info">
+                                <i class="fas fa-eye"></i> Просмотр
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Дополнительное подтверждение
+        document.querySelector('form').addEventListener('submit', function(e) {
+            if (!confirm('Вы действительно хотите удалить блюдо "@Model.Dish.Name"? Это действие нельзя отменить!')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+}

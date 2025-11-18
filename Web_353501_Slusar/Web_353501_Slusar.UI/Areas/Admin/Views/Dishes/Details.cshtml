@@ -1,0 +1,350 @@
+@model Web_353501_Slusar.Domain.Entities.Dish
+
+@{
+    ViewData["Title"] = "Детали блюда";
+}
+
+<div class="container">
+    <!-- Заголовок -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-3">
+                <a asp-action="Index" class="btn btn-secondary me-3">
+                    <i class="fas fa-arrow-left"></i> Назад
+                </a>
+                <div class="flex-grow-1">
+                    <h3 class="mb-1">
+                        <i class="fas fa-info-circle"></i> 
+                        @Model.Name
+                    </h3>
+                    <p class="text-muted mb-0 small">Подробная информация о блюде</p>
+                </div>
+                <div class="btn-group" role="group">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Редактировать
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                        <i class="fas fa-trash"></i> Удалить
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Основная информация -->
+        <div class="col-lg-8">
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-utensils"></i> Основная информация
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4 text-muted">
+                                    <i class="fas fa-hashtag"></i> ID:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-secondary">#@Model.Id</span>
+                                </dd>
+                                
+                                <dt class="col-sm-4 text-muted">
+                                    <i class="fas fa-utensils"></i> Название:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <strong class="fs-5">@Model.Name</strong>
+                                </dd>
+                                
+                                <dt class="col-sm-4 text-muted">
+                                    <i class="fas fa-fire"></i> Калории:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-warning text-dark fs-6">
+                                        <i class="fas fa-fire"></i> @Model.Calories ккал
+                                    </span>
+                                </dd>
+                                
+                                <dt class="col-sm-4 text-muted">
+                                    <i class="fas fa-tags"></i> Категория:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <span class="badge bg-primary fs-6">
+                                        @(Model.Category?.Name ?? "Без категории")
+                                    </span>
+                                </dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4 text-muted">
+                                    <i class="fas fa-file-image"></i> MIME-тип:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    <code>@(Model.MimeType ?? "Не указан")</code>
+                                </dd>
+                                
+                                <dt class="col-sm-4 text-muted">
+                                    <i class="fas fa-link"></i> Путь к изображению:
+                                </dt>
+                                <dd class="col-sm-8">
+                                    @if (!string.IsNullOrEmpty(Model.Image))
+                                    {
+                                        <small class="text-break">@Model.Image</small>
+                                    }
+                                    else
+                                    {
+                                        <em class="text-muted">Не указан</em>
+                                    }
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <hr>
+                        <div>
+                            <h6 class="text-muted mb-2">
+                                <i class="fas fa-align-left"></i> Описание:
+                            </h6>
+                            <div class="bg-light p-3 rounded-3">
+                                <p class="mb-0">@Model.Description</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Дополнительные действия -->
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cogs"></i> Действия с блюдом
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                                    <i class="fas fa-edit"></i> Редактировать блюдо
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a asp-action="Create" class="btn btn-success">
+                                    <i class="fas fa-plus"></i> Создать похожее блюдо
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a asp-action="Index" class="btn btn-outline-secondary">
+                                    <i class="fas fa-list"></i> Все блюда
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                                    <i class="fas fa-trash"></i> Удалить блюдо
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Боковая панель -->
+        <div class="col-lg-4">
+            <!-- Изображение -->
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-image"></i> Изображение блюда
+                    </h5>
+                </div>
+                <div class="card-body text-center">
+                    @if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <div class="position-relative">
+                            <img src="http://localhost:5005/@Model.Image" 
+                                 alt="@Model.Name" 
+                                 class="img-fluid rounded-3 shadow-sm" 
+                                 style="max-height: 300px; object-fit: cover; cursor: pointer;"
+                                 onclick="openImageModal()" />
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <button class="btn btn-sm btn-dark bg-opacity-75" onclick="openImageModal()">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted d-block">Нажмите для увеличения</small>
+                            <a href="http://localhost:5005/@Model.Image" target="_blank" class="btn btn-outline-primary btn-sm mt-2">
+                                <i class="fas fa-external-link-alt"></i> Открыть в новой вкладке
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="bg-light border rounded-3 p-5">
+                            <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">Изображение не загружено</p>
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm mt-3">
+                                <i class="fas fa-plus"></i> Добавить изображение
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar"></i> Статистика
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center g-3">
+                        <div class="col-6">
+                            <div class="border rounded-3 p-3 bg-light">
+                                <i class="fas fa-fire fa-2x text-warning mb-2"></i>
+                                <h5 class="mb-0">@Model.Calories</h5>
+                                <small class="text-muted">Калории</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded-3 p-3 bg-light">
+                                <i class="fas fa-hashtag fa-2x text-info mb-2"></i>
+                                <h5 class="mb-0">#@Model.Id</h5>
+                                <small class="text-muted">ID блюда</small>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="border rounded-3 p-3 bg-light">
+                                <i class="fas fa-tags fa-2x text-primary mb-2"></i>
+                                <h6 class="mb-0">@(Model.Category?.Name ?? "Без категории")</h6>
+                                <small class="text-muted">Категория</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Навигация -->
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-compass"></i> Навигация
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-list"></i> Список всех блюд
+                        </a>
+                        @if (Model.Category != null)
+                        {
+                            <a asp-action="Index" asp-route-category="@Model.Category.NormalizedName" class="btn btn-outline-info btn-sm">
+                                <i class="fas fa-filter"></i> Блюда категории "@Model.Category.Name"
+                            </a>
+                        }
+                        <hr class="my-2">
+                        <a href="/Product/Index" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-store"></i> Посмотреть в каталоге
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для изображения -->
+@if (!string.IsNullOrEmpty(Model.Image))
+{
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageModalLabel">
+                        <i class="fas fa-image"></i> @Model.Name
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="http://localhost:5005/@Model.Image" 
+                         alt="@Model.Name" 
+                         class="img-fluid rounded-3" />
+                </div>
+                <div class="modal-footer">
+                    <a href="http://localhost:5005/@Model.Image" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Открыть в полном размере
+                    </a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function openImageModal() {
+            @if (!string.IsNullOrEmpty(Model.Image))
+            {
+                <text>
+                var imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+                imageModal.show();
+                </text>
+            }
+        }
+
+        // Добавляем анимацию при наведении на изображение
+        document.addEventListener('DOMContentLoaded', function() {
+            const image = document.querySelector('img[onclick="openImageModal()"]');
+            if (image) {
+                image.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.02)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                image.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 12px;
+    }
+    
+    .btn {
+        border-radius: 8px;
+    }
+    
+    .badge {
+        border-radius: 6px;
+    }
+    
+    dl dt {
+        font-weight: 500;
+    }
+    
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+</style>

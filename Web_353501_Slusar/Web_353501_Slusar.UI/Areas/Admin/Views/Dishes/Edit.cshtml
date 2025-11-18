@@ -1,0 +1,373 @@
+@model Web_353501_Slusar.Domain.Entities.Dish
+
+@{
+    ViewData["Title"] = "Редактирование блюда";
+    var categories = ViewBag.Categories as List<Web_353501_Slusar.Domain.Entities.Category> ?? new List<Web_353501_Slusar.Domain.Entities.Category>();
+}
+
+<div class="container">
+    <!-- Заголовок -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-3">
+                <a asp-area="Admin" asp-controller="Dishes" asp-action="Index" class="btn btn-secondary me-3">
+                    <i class="fas fa-arrow-left"></i> Назад
+                </a>
+                <div>
+                    <h3 class="mb-1">
+                        <i class="fas fa-edit"></i> 
+                        Редактирование блюда
+                    </h3>
+                    <p class="text-muted mb-0 small">Изменение информации о блюде: <strong>@Model.Name</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="dishForm">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Image" />
+        <input type="hidden" asp-for="MimeType" />
+        
+        <div class="row">
+            <!-- Основная форма -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle"></i> Основная информация
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label asp-for="Name" class="form-label required">
+                                        <i class="fas fa-utensils"></i> Название блюда
+                                    </label>
+                                    <input asp-for="Name" class="form-control form-control-lg" 
+                                           placeholder="Введите название блюда" 
+                                           maxlength="100" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="Calories" class="form-label required">
+                                        <i class="fas fa-fire"></i> Калории
+                                    </label>
+                                    <div class="input-group">
+                                        <input asp-for="Calories" type="number" class="form-control" 
+                                               placeholder="0" min="0" max="9999" />
+                                        <span class="input-group-text">ккал</span>
+                                    </div>
+                                    <span asp-validation-for="Calories" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CategoryId" class="form-label required">
+                                <i class="fas fa-tags"></i> Категория
+                            </label>
+                            <select asp-for="CategoryId" class="form-select">
+                                <option value="">-- Выберите категорию --</option>
+                                @foreach (var category in categories)
+                                {
+                                    <option value="@category.Id" selected="@(category.Id == Model.CategoryId)">
+                                        @category.Name
+                                    </option>
+                                }
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-align-left"></i> Описание
+                                <small class="text-muted">(необязательно)</small>
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4" 
+                                      placeholder="Введите описание блюда, его состав, особенности приготовления..."
+                                      maxlength="1000"></textarea>
+                            <div class="form-text">
+                                <span id="descriptionCounter">@(Model.Description?.Length ?? 0)</span>/1000 символов
+                            </div>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- История изменений -->
+                <div class="card mt-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-history"></i> Информация о блюде
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted">ID блюда:</small>
+                                <div class="fw-bold">#@Model.Id</div>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">MIME-тип изображения:</small>
+                                <div class="fw-bold">@(Model.MimeType ?? "Не указан")</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Боковая панель -->
+            <div class="col-lg-4">
+                <!-- Изображение -->
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-image"></i> Изображение блюда
+                        </h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <div id="imagePreview" class="border rounded-3 p-3 bg-light" style="min-height: 200px;">
+                                @if (!string.IsNullOrEmpty(Model.Image))
+                                {
+                                    <img src="http://localhost:5005/@Model.Image" 
+                                         alt="@Model.Name" 
+                                         class="img-fluid rounded-3" 
+                                         style="max-height: 200px; object-fit: cover;" />
+                                    <div class="mt-2">
+                                        <small class="text-success">
+                                            <i class="fas fa-check"></i> Текущее изображение
+                                        </small>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted mb-0">Изображение не загружено</p>
+                                }
+                            </div>
+                        </div>
+                        <input type="file" name="image" id="imageInput" class="form-control" 
+                               accept="image/*" />
+                        <div class="form-text">
+                            @if (!string.IsNullOrEmpty(Model.Image))
+                            {
+                                <span>Выберите новое изображение для замены</span>
+                            }
+                            else
+                            {
+                                <span>Выберите изображение для блюда</span>
+                            }
+                            <br>JPG, PNG, GIF до 5MB
+                        </div>
+                        
+                        @if (!string.IsNullOrEmpty(Model.Image))
+                        {
+                            <div class="mt-3">
+                                <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeImage()">
+                                    <i class="fas fa-trash"></i> Удалить изображение
+                                </button>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Быстрые действия -->
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-bolt"></i> Быстрые действия
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a asp-area="Admin" asp-controller="Dishes" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-info btn-sm">
+                                <i class="fas fa-eye"></i> Просмотр блюда
+                            </a>
+                            <a asp-area="Admin" asp-controller="Dishes" asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-trash"></i> Удалить блюдо
+                            </a>
+                            <hr class="my-2">
+                            <a asp-area="Admin" asp-controller="Dishes" asp-action="Create" class="btn btn-outline-success btn-sm">
+                                <i class="fas fa-plus"></i> Создать новое блюдо
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <button type="submit" class="btn btn-primary btn-lg me-2">
+                                    <i class="fas fa-save"></i> Сохранить изменения
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="resetForm()">
+                                    <i class="fas fa-undo"></i> Отменить изменения
+                                </button>
+                            </div>
+                            <div>
+                                <a asp-area="Admin" asp-controller="Dishes" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-info me-2">
+                                    <i class="fas fa-eye"></i> Просмотр
+                                </a>
+                                <a asp-area="Admin" asp-controller="Dishes" asp-action="Index" class="btn btn-outline-primary">
+                                    <i class="fas fa-list"></i> К списку блюд
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        let originalImageSrc = '@Model.Image';
+        let imageRemoved = false;
+
+        // Предварительный просмотр изображения
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('imagePreview');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" 
+                             class="img-fluid rounded-3" 
+                             style="max-height: 200px; object-fit: cover;" 
+                             alt="Предварительный просмотр" />
+                        <div class="mt-2">
+                            <small class="text-info">
+                                <i class="fas fa-info-circle"></i> Новое изображение: ${file.name}
+                            </small><br>
+                            <small class="text-muted">${(file.size / 1024 / 1024).toFixed(2)} MB</small>
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+                imageRemoved = false;
+            }
+        });
+
+        // Удаление изображения
+        function removeImage() {
+            if (confirm('Вы уверены, что хотите удалить изображение?')) {
+                document.getElementById('imagePreview').innerHTML = `
+                    <i class="fas fa-image fa-3x text-muted mb-3"></i>
+                    <p class="text-muted mb-0">Изображение будет удалено</p>
+                    <small class="text-warning">
+                        <i class="fas fa-exclamation-triangle"></i> Изменения применятся после сохранения
+                    </small>
+                `;
+                document.getElementById('imageInput').value = '';
+                document.querySelector('input[name="Image"]').value = '';
+                imageRemoved = true;
+            }
+        }
+
+        // Счетчик символов для описания
+        const descriptionTextarea = document.querySelector('textarea[name="Description"]');
+        const counter = document.getElementById('descriptionCounter');
+        
+        descriptionTextarea.addEventListener('input', function() {
+            counter.textContent = this.value.length;
+            if (this.value.length > 900) {
+                counter.classList.add('text-warning');
+            } else {
+                counter.classList.remove('text-warning');
+            }
+        });
+
+        // Функция сброса формы
+        function resetForm() {
+            if (confirm('Вы уверены, что хотите отменить все изменения?')) {
+                location.reload();
+            }
+        }
+
+        // Валидация формы
+        document.getElementById('dishForm').addEventListener('submit', function(e) {
+            const name = document.querySelector('input[name="Name"]').value.trim();
+            const calories = document.querySelector('input[name="Calories"]').value;
+            const categoryId = document.querySelector('select[name="CategoryId"]').value;
+            
+            if (!name) {
+                alert('Пожалуйста, введите название блюда');
+                e.preventDefault();
+                return;
+            }
+            
+            if (!calories || calories <= 0) {
+                alert('Пожалуйста, укажите количество калорий');
+                e.preventDefault();
+                return;
+            }
+            
+            if (!categoryId) {
+                alert('Пожалуйста, выберите категорию');
+                e.preventDefault();
+                return;
+            }
+        });
+
+        // Стили для обязательных полей
+        document.addEventListener('DOMContentLoaded', function() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .form-label.required::after {
+                    content: ' *';
+                    color: #dc3545;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Инициализация счетчика
+            const currentLength = descriptionTextarea.value.length;
+            counter.textContent = currentLength;
+            if (currentLength > 900) {
+                counter.classList.add('text-warning');
+            }
+        });
+    </script>
+}
+
+<style>
+    .card {
+        border: none;
+        border-radius: 12px;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+    
+    .btn {
+        border-radius: 8px;
+    }
+    
+    #imagePreview {
+        transition: all 0.3s ease;
+    }
+    
+    #imagePreview:hover {
+        background-color: #f8f9fa !important;
+    }
+</style>

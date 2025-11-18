@@ -1,0 +1,126 @@
+@page "/Admin/Dishes/Edit/{id}"
+@model Web_353501_Slusar.UI.Areas.Admin.Pages.Dishes.EditModel
+
+@{
+    ViewData["Title"] = "Редактирование блюда";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-edit"></i> Редактирование блюда: @Model.Dish.Name
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        <input type="hidden" asp-for="Dish.Id" />
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Dish.Name" class="form-label">
+                                        <i class="fas fa-utensils"></i> Название блюда
+                                    </label>
+                                    <input asp-for="Dish.Name" class="form-control" placeholder="Введите название блюда" />
+                                    <span asp-validation-for="Dish.Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Dish.Calories" class="form-label">
+                                        <i class="fas fa-fire"></i> Калории
+                                    </label>
+                                    <input asp-for="Dish.Calories" type="number" class="form-control" placeholder="Введите количество калорий" />
+                                    <span asp-validation-for="Dish.Calories" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Dish.CategoryId" class="form-label">
+                                <i class="fas fa-tags"></i> Категория
+                            </label>
+                            <select asp-for="Dish.CategoryId" class="form-select">
+                                <option value="">-- Выберите категорию --</option>
+                                @foreach (var category in Model.Categories)
+                                {
+                                    <option value="@category.Id" selected="@(category.Id == Model.Dish.CategoryId)">@category.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Dish.CategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Dish.Description" class="form-label">
+                                <i class="fas fa-align-left"></i> Описание
+                            </label>
+                            <textarea asp-for="Dish.Description" class="form-control" rows="4" placeholder="Введите описание блюда"></textarea>
+                            <span asp-validation-for="Dish.Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Image" class="form-label">
+                                <i class="fas fa-image"></i> Изображение блюда
+                            </label>
+                            <input asp-for="Image" type="file" class="form-control" accept="image/*" />
+                            <div class="form-text">Выберите новое изображение для блюда (JPG, PNG, GIF)</div>
+                            <span asp-validation-for="Image" class="text-danger"></span>
+                            
+                            @if (!string.IsNullOrEmpty(Model.Dish.Image))
+                            {
+                                <div class="mt-3">
+                                    <label class="form-label">Текущее изображение:</label>
+                                    <div class="border rounded p-2">
+                                        <img src="http://localhost:5005/@Model.Dish.Image" alt="@Model.Dish.Name" 
+                                             class="img-fluid" style="max-width: 300px; max-height: 200px;" />
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary me-2">
+                                <i class="fas fa-save"></i> Сохранить изменения
+                            </button>
+                            <a asp-page="./Index" class="btn btn-secondary me-2">
+                                <i class="fas fa-arrow-left"></i> Назад к списку
+                            </a>
+                            <a asp-page="./Details" asp-route-id="@Model.Dish.Id" class="btn btn-info">
+                                <i class="fas fa-eye"></i> Просмотр
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-info-circle"></i> Информация
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        Отредактируйте информацию о блюде. Все поля обязательны для заполнения.
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success"></i> Название обязательно</li>
+                        <li><i class="fas fa-check text-success"></i> Категория обязательна</li>
+                        <li><i class="fas fa-check text-success"></i> Калории обязательны</li>
+                        <li><i class="fas fa-info text-info"></i> Описание рекомендуется</li>
+                        <li><i class="fas fa-info text-info"></i> Изображение опционально</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

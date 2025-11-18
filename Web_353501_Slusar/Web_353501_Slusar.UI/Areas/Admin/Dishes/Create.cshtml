@@ -1,0 +1,51 @@
+@page "/Admin/Dishes/Create"
+@model Web_353501_Slusar.UI.Areas.Admin.Pages.Dishes.CreateModel
+
+@{
+    ViewData["Title"] = "Создание нового блюда";
+}
+
+<h1>Создание нового блюда</h1>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label asp-for="Dish.Name">Название блюда</label>
+        <input asp-for="Dish.Name" class="form-control" />
+        <span asp-validation-for="Dish.Name" class="text-danger"></span>
+    </div>
+    
+    <div class="form-group">
+        <label asp-for="Dish.Description">Описание</label>
+        <textarea asp-for="Dish.Description" class="form-control"></textarea>
+        <span asp-validation-for="Dish.Description" class="text-danger"></span>
+    </div>
+    
+    <div class="form-group">
+        <label asp-for="Dish.Calories">Калории</label>
+        <input asp-for="Dish.Calories" type="number" class="form-control" />
+        <span asp-validation-for="Dish.Calories" class="text-danger"></span>
+    </div>
+    
+    <div class="form-group">
+        <label asp-for="Dish.CategoryId">Категория</label>
+        <select asp-for="Dish.CategoryId" class="form-control">
+            <option value="">-- Выберите категорию --</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+        </select>
+        <span asp-validation-for="Dish.CategoryId" class="text-danger"></span>
+    </div>
+    
+    <div class="form-group">
+        <label asp-for="Image">Изображение</label>
+        <input asp-for="Image" type="file" class="form-control" accept="image/*" />
+        <span asp-validation-for="Image" class="text-danger"></span>
+    </div>
+    
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Создать блюдо</button>
+        <a asp-page="Index" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</form>

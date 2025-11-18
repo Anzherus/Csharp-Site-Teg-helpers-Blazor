@@ -1,0 +1,43 @@
+@page "/menu"
+@using Microsoft.AspNetCore.Authorization
+@using Web_353501_Slusar.Domain.Entities
+@attribute [Authorize]
+@inject IDataService DataService
+
+<PageTitle>Меню</PageTitle>
+
+<h1>Меню дня</h1>
+
+@if (!DataService.Success && !string.IsNullOrEmpty(DataService.ErrorMessage))
+{
+    <div class="alert alert-danger">@DataService.ErrorMessage</div>
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <DishList OnDishSelected="OnDishSelected" />
+        <Paginator />
+    </div>
+    <div class="col-md-4">
+        <CategoryFilter />
+        @if (SelectedDish != null)
+        {
+            <DishDetails Dish="SelectedDish" />
+        }
+    </div>
+</div>
+
+@code {
+    Dish? SelectedDish { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await DataService.GetCategoryListAsync();
+        await DataService.GetProductListAsync();
+    }
+
+    void OnDishSelected(int id)
+    {
+        SelectedDish = DataService.Dishes.FirstOrDefault(d => d.Id == id);
+    }
+}

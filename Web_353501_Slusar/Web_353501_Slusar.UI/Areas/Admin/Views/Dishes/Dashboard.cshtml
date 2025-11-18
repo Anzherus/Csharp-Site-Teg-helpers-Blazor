@@ -1,0 +1,347 @@
+@{
+    ViewData["Title"] = "Панель администратора";
+    var totalDishes = ViewBag.TotalDishes as int? ?? 0;
+    var totalCategories = ViewBag.TotalCategories as int? ?? 0;
+    var dishesWithImages = ViewBag.DishesWithImages as int? ?? 0;
+    var averageCalories = ViewBag.AverageCalories as int? ?? 0;
+    var maxCalories = ViewBag.MaxCalories as int? ?? 0;
+    var minCalories = ViewBag.MinCalories as int? ?? 0;
+    var recentDishes = ViewBag.RecentDishes as List<Web_353501_Slusar.Domain.Entities.Dish> ?? new List<Web_353501_Slusar.Domain.Entities.Dish>();
+}
+
+<div class="admin-container">
+<div class="container-fluid">
+    <!-- Заголовок -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="admin-card">
+                <div class="admin-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="mb-1">
+                                <i class="fas fa-tachometer-alt"></i> 
+                                Панель администратора
+                            </h3>
+                            <p class="mb-0 small">Обзор статистики и управление каталогом блюд</p>
+                        </div>
+                        <div>
+                            <a asp-action="Index" class="btn btn-info me-2">
+                                <i class="fas fa-list"></i> Все блюда
+                            </a>
+                            <a asp-action="Create" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Добавить блюдо
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Статистические карточки -->
+    <div class="row mb-3">
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h4 class="mb-0">@totalDishes</h4>
+                            <p class="mb-0 small">Всего блюд</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-utensils fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h4 class="mb-0">@totalCategories</h4>
+                            <p class="mb-0 small">Категорий</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-tags fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h4 class="mb-0">@dishesWithImages</h4>
+                            <p class="mb-0 small">С изображениями</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-image fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h4 class="mb-0">@averageCalories</h4>
+                            <p class="mb-0 small">Средние калории</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-fire fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Последние добавленные блюда -->
+        <div class="col-lg-8 mb-3">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock text-primary"></i> Последние добавленные блюда
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (recentDishes.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th style="width: 80px;">Фото</th>
+                                        <th>Название</th>
+                                        <th>Калории</th>
+                                        <th>Категория</th>
+                                        <th class="text-center">Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var dish in recentDishes)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(dish.Image))
+                                                {
+                                                    <img src="http://localhost:5005/@dish.Image" 
+                                                         alt="@dish.Name" 
+                                                         class="img-thumbnail rounded-3" 
+                                                         style="width: 60px; height: 60px; object-fit: cover;" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="bg-light border rounded-3 d-flex align-items-center justify-content-center" 
+                                                         style="width: 60px; height: 60px;">
+                                                        <i class="fas fa-image text-muted"></i>
+                                                    </div>
+                                                }
+                                            </td>
+                                            <td>
+                                                <div class="fw-bold">@dish.Name</div>
+                                                <small class="text-muted">ID: @dish.Id</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-warning text-dark">
+                                                    @dish.Calories ккал
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">
+                                                    @(dish.Category?.Name ?? "Без категории")
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <a asp-action="Details" asp-route-id="@dish.Id" 
+                                                       class="btn btn-info">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@dish.Id" 
+                                                       class="btn btn-primary">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="text-center mt-3">
+                            <a asp-action="Index" class="btn btn-primary">
+                                <i class="fas fa-list"></i> Посмотреть все блюда
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-utensils fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">Блюда еще не добавлены</h5>
+                            <p class="text-muted">Начните с добавления первого блюда в каталог</p>
+                            <a asp-action="Create" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Добавить первое блюдо
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Боковая панель с дополнительной информацией -->
+        <div class="col-lg-4">
+            <!-- Статистика калорий -->
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-fire text-warning"></i> Статистика калорий
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (totalDishes > 0)
+                    {
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="border rounded-3 p-3 bg-light">
+                                    <i class="fas fa-arrow-up text-danger mb-2"></i>
+                                    <h6 class="mb-0">@maxCalories</h6>
+                                    <small class="text-muted">Максимум</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border rounded-3 p-3 bg-light">
+                                    <i class="fas fa-equals text-warning mb-2"></i>
+                                    <h6 class="mb-0">@averageCalories</h6>
+                                    <small class="text-muted">Среднее</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="border rounded-3 p-3 bg-light">
+                                    <i class="fas fa-arrow-down text-success mb-2"></i>
+                                    <h6 class="mb-0">@minCalories</h6>
+                                    <small class="text-muted">Минимум</small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="fas fa-chart-bar fa-2x mb-2"></i>
+                            <p class="mb-0">Нет данных для отображения</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt"></i> Быстрые действия
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a asp-action="Create" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Добавить новое блюдо
+                        </a>
+                        <a asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-list"></i> Управление блюдами
+                        </a>
+                        <a href="/Product/Index" class="btn btn-outline-info">
+                            <i class="fas fa-store"></i> Посмотреть каталог
+                        </a>
+                        <hr class="my-2">
+                        <button class="btn btn-outline-secondary" onclick="refreshStats()">
+                            <i class="fas fa-sync-alt"></i> Обновить статистику
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Советы -->
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb text-warning"></i> Советы
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Добавляйте качественные фотографии блюд</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Указывайте точное количество калорий</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Пишите подробные описания</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-info text-info me-2"></i>
+                            <small>Регулярно обновляйте каталог</small>
+                        </li>
+                        <li>
+                            <i class="fas fa-info text-info me-2"></i>
+                            <small>Следите за актуальностью информации</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+@section Scripts {
+    <script>
+        function refreshStats() {
+            location.reload();
+        }
+
+        // Анимация счетчиков
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.admin-stats-card h3');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                let current = 0;
+                const increment = target / 50;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 30);
+            });
+        });
+
+        // Добавляем интерактивность к карточкам статистики
+        document.querySelectorAll('.admin-stats-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+}
